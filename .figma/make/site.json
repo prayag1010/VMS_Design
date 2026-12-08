@@ -1,0 +1,10 @@
+{
+  "description": "Generates image prompts based on uploaded logos to help designers and marketers create consistent branding visuals efficiently.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Kridanex VMS Dashboard",
+  "id": "kridanex-vms-dashboard-plugin",
+  "api": "1.0.0",
+  "main": "code.js",
+  "editorType": ["figma"]
+}

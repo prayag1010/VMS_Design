@@ -1,0 +1,288 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import 'tailwindcss';
+
+:root {
+  /* Brand & Core Palette (AMC Infra v4) */
+  --midnight-navy: #172532;
+  --electric-indigo: #C65A32;
+  --aurora-teal: #536B7A;
+  --soft-violet: #C8952E;
+  --sky-blue: #536B7A;
+  --rose-accent: #C65A32;
+
+  /* Aliased design tokens mapped to components */
+  --indigo: #172532; /* Midnight */
+  --brand-primary: #C65A32; /* Burnt Orange */
+  --brand-hover: #AF4D29;
+  --brand-active: #8E3719;
+  --brand-tint: #FAEDE8;
+  --orange: #C65A32; /* Primary Accent */
+  --accent-secondary: #C8952E; /* Ochre */
+  --teal-success: #536B7A; /* Slate Blue */
+
+  /* Surfaces & Backgrounds */
+  --bg: #F3F0E8; /* Warm Chalk */
+  --surface: #FFFFFF; /* Clean White */
+  --surface-subtle: #EBE7DC;
+  --surface-hover: #EBE7DC;
+  --sidebar-dark: #FFFFFF;
+
+  /* Typography Colors */
+  --text-primary: #172532;
+  --text: #172532;
+  --muted: #536B7A;
+  --text-light: #888A85;
+  --dove-grey: #B8B8B2;
+  --border: #D6D6CE;
+  --border-subtle: #E7E7E0;
+
+  /* Fonts */
+  --font-heading: 'Plus Jakarta Sans', sans-serif;
+  --font-sans: 'Plus Jakarta Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Shadows */
+  --card-shadow: 0 2px 8px rgba(23, 37, 50, 0.05);
+  --card-shadow-elevated: 0 8px 24px rgba(23, 37, 50, 0.08);
+  --btn-shadow: 0 4px 14px rgba(198, 90, 50, 0.24);
+  --btn-shadow-hover: 0 8px 20px rgba(175, 77, 41, 0.32);
+  --btn-gradient: linear-gradient(135deg, #C65A32 0%, #AF4D29 100%);
+}
+
+.dark-mode {
+  color-scheme: dark;
+  --indigo: #F3F0E8;
+  --brand-primary: #C65A32;
+  --orange: #C65A32;
+  --accent-secondary: #C8952E;
+  --teal-success: #536B7A;
+
+  --bg: #101B24;
+  --surface: #1D2E3E;
+  --surface-subtle: #172532;
+  --surface-hover: #24384B;
+  --sidebar-dark: #172532;
+
+  --text-primary: #F3F0E8;
+  --text: #F3F0E8;
+  --muted: #B8B8B2;
+  --text-light: #888A85;
+  --border: #2D4356;
+  --border-subtle: #2D4356;
+
+  --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+  --card-shadow-elevated: 0 12px 28px rgba(0, 0, 0, 0.38);
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  background: var(--bg);
+}
+
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+.font-sans {
+  font-family: var(--font-sans);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.app-shell {
+  background: var(--bg);
+}
+
+.dark-mode.app-shell {
+  background: #101B24;
+}
+
+.dark-mode .glass-card {
+  background-color: #1D2E3E !important;
+  border-color: #2D4356;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28) !important;
+}
+
+.dark-mode .glass-card:hover {
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38) !important;
+}
+
+.dark-mode .event-status-tile--ongoing {
+  background-color: rgba(83, 107, 122, 0.2) !important;
+  border: 1px solid rgba(83, 107, 122, 0.4);
+}
+
+.dark-mode .event-status-tile--upcoming {
+  background-color: rgba(200, 149, 46, 0.16) !important;
+  border: 1px solid rgba(200, 149, 46, 0.35);
+}
+
+.dark-mode .recharts-cartesian-grid line,
+.dark-mode .recharts-cartesian-axis-line,
+.dark-mode .recharts-cartesian-axis-tick-line {
+  stroke: #2D4356 !important;
+}
+
+.dark-mode .recharts-text {
+  fill: var(--muted) !important;
+}
+
+.dark-mode .MuiInputBase-root {
+  box-shadow: inset 0 0 0 1px #2D4356;
+}
+
+.app-sidebar {
+  background-color: var(--sidebar-dark) !important;
+  border-right: 1px solid var(--border-subtle);
+  box-shadow: var(--card-shadow);
+}
+
+.app-header {
+  background-color: var(--sidebar-dark) !important;
+  border-bottom: 1px solid var(--border-subtle);
+  box-shadow: var(--card-shadow);
+}
+
+.glass-card {
+  background-color: var(--surface) !important;
+  border: 1px solid var(--border);
+  border-radius: 12px !important;
+  box-shadow: var(--card-shadow) !important;
+  transition: box-shadow 200ms ease, border-color 200ms ease;
+}
+
+.glass-card:hover {
+  box-shadow: var(--card-shadow-elevated) !important;
+  border-color: #B8B8B2;
+}
+
+.sidebar-nav-item,
+.sidebar-nav-child {
+  position: relative;
+}
+
+.sidebar-nav-item:hover {
+  background-color: #FAEDE8 !important;
+  color: #C65A32 !important;
+  box-shadow: inset 3px 0 0 #C65A32;
+}
+
+.sidebar-nav-item:hover .module-icon {
+  color: #C65A32;
+  transform: scale(1.06);
+}
+
+.sidebar-nav-child:hover {
+  background-color: #FAEDE8 !important;
+  color: #C65A32 !important;
+  box-shadow: inset 3px 0 0 #C65A32;
+}
+
+.dark-mode .sidebar-nav-item:hover,
+.dark-mode .sidebar-nav-child:hover {
+  background-color: rgba(198, 90, 50, 0.16) !important;
+  color: #F3F0E8 !important;
+}
+
+.sidebar-nav-item:focus-visible,
+.sidebar-nav-child:focus-visible {
+  z-index: 1;
+  outline: 2px solid #C65A32;
+  outline-offset: -2px;
+}
+
+.module-icon {
+  transition: color 160ms ease, transform 160ms ease;
+}
+
+.btn-primary-gradient {
+  background-color: #C65A32 !important;
+  box-shadow: var(--btn-shadow) !important;
+  color: #FFFFFF !important;
+  border-radius: 8px !important;
+  transition: all 180ms ease !important;
+}
+
+.btn-primary-gradient:hover {
+  background-color: #AF4D29 !important;
+  box-shadow: var(--btn-shadow-hover) !important;
+}
+
+/* Laptop layout: retain the desktop navigation model while protecting content
+   density on 1024–1199px viewports. Mobile behavior is intentionally out of
+   scope for this desktop-first handoff. */
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .app-sidebar {
+    width: 200px !important;
+  }
+
+  .app-header {
+    left: 200px !important;
+    padding-inline: 20px !important;
+  }
+
+  .app-main {
+    margin-left: 200px !important;
+    overflow-x: auto;
+  }
+
+  .app-global-search {
+    display: none;
+  }
+
+  .app-main > .p-6 {
+    padding: 16px;
+  }
+
+  .app-main .grid.grid-cols-3,
+  .app-main .grid.grid-cols-4,
+  .app-main .grid.grid-cols-5 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .app-main table {
+    min-width: 680px;
+  }
+}
+
+@media (min-width: 1200px) and (max-width: 1366px) {
+  .app-sidebar {
+    width: 216px !important;
+  }
+
+  .app-header {
+    left: 216px !important;
+  }
+
+  .app-main {
+    margin-left: 216px !important;
+  }
+}
+
+/* Full-screen desktop & ultrawide (1367px – 2560px+) */
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+.app-shell {
+  width: 100%;
+  min-height: 100vh;
+}
+
+.app-main {
+  width: auto;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+@media (min-width: 1680px) {
+  .app-main > .p-6 {
+    padding: 28px 32px;
+  }
+}
